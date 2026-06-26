@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>災殃紀 / 재앙기</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700;900&family=Noto+Sans+KR:wght@300;400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --void: #080A0D;
+    --deep: #0D1018;
+    --wall: #161C24;
+    --dim: #2A2E38;
+
+    --iseo: #8BA888;
+    --noya: #8B6FA8;
+    --hangyeol: #C4A35A;
+    --jinhyeok: #C44A2A;
+    --seorak: #8090A0;
+
+    --exorcist: #7A8FA8;
+    --bone: #C8C0B0;
+    --pale: #7A8090;
+    --white: #E8E4DC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--bone);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── ENTRY ── */
+  .entry-veil {
+    position: fixed;
+    inset: 0;
+    background: var(--void);
+    pointer-events: none;
+    z-index: 300;
+    animation: veil 2s ease-out forwards;
+  }
+  @keyframes veil { 0%{opacity:1} 100%{opacity:0;pointer-events:none} }
+
+  /* ── PARTICLE CANVAS ── */
+  #particle-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+  }
+
+  /* ── OPENING ── */
+  .opening {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .opening-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 40%, #1a1220 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, #0d1a0d 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, #1a0d08 0%, transparent 50%),
+      var(--void);
+    z-index: 0;
+  }
+
+  /* 오각형 별자리 SVG */
+  .pentagon-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .opening-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .opening-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--pale);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fade-up 1s ease-out 0.5s both;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .opening-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(60px, 12vw, 140px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    animation: fade-up 1s ease-out 0.7s both;
+    position: relative;
+  }
+
+  .opening-title .char-1 { color: var(--iseo); }
+  .opening-title .char-2 { color: var(--noya); }
+  .opening-title .char-3 { color: var(--hangyeol); }
+
+  .opening-sub {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(20px, 4vw, 36px);
+    font-weight: 300;
+    color: var(--pale);
+    margin-top: 16px;
+    letter-spacing: 0.3em;
+    animation: fade-up 1s ease-out 0.9s both;
+  }
+
+  .opening-desc {
+    max-width: 560px;
+    margin: 48px auto 0;
+    font-size: 14px;
+    color: var(--pale);
+    line-height: 2.1;
+    font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+    animation: fade-up 1s ease-out 1.1s both;
+  }
+
+  .opening-scroll {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: fade-up 1s ease-out 1.3s both;
+  }
+
+  .scroll-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    color: var(--pale);
+    text-transform: uppercase;
+  }
+
+  .scroll-bar {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--pale), transparent);
+    animation: scroll-drop 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-drop {
+    0%,100% { transform: scaleY(0.5); opacity: 0.3; transform-origin: top; }
+    50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+  }
+
+  /* ── SECTION BASE ── */
+  .section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    margin-bottom: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, currentColor, transparent);
+    max-width: 160px;
+    opacity: 0.3;
+  }
+
+  /* ── WORLD LAYERS ── */
+  .layers-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--dim);
+    border: 1px solid var(--dim);
+    margin-bottom: 0;
+  }
+
+  .layer-cell {
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .layer-cell.hwangya { background: #0D1020; }
+  .layer-cell.hyeonse { background: #0D1018; }
+  .layer-cell.gyunyeol { background: #100D18; }
+
+  .layer-cell:hover { filter: brightness(1.2); }
+
+  .layer-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--pale);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .layer-hanja {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .layer-cell.hwangya .layer-hanja { color: var(--iseo); }
+  .layer-cell.hyeonse .layer-hanja { color: var(--bone); }
+  .layer-cell.gyunyeol .layer-hanja { color: var(--noya); }
+
+  .layer-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .layer-desc {
+    font-size: 13px;
+    color: var(--pale);
+    line-height: 1.9;
+  }
+
+  .layer-bg-char {
+    position: absolute;
+    bottom: -20px; right: -10px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 120px;
+    font-weight: 900;
+    opacity: 0.03;
+    color: var(--white);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ── GOD CARDS ── */
+  .gods-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    background: var(--dim);
+    border: 1px solid var(--dim);
+  }
+
+  .god-card {
+    padding: 36px 24px 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: all 0.4s;
+    background: var(--deep);
+  }
+
+  .god-card:hover { filter: brightness(1.3); transform: translateY(-4px); }
+
+  .god-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .god-card.iseo::before { background: var(--iseo); }
+  .god-card.noya::before { background: var(--noya); }
+  .god-card.hangyeol::before { background: var(--hangyeol); }
+  .god-card.jinhyeok::before { background: var(--jinhyeok); }
+  .god-card.seorak::before { background: var(--seorak); }
+
+  .god-card::after {
+    content: attr(data-hanja);
+    position: absolute;
+    bottom: -20px; right: -5px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 100px;
+    font-weight: 900;
+    opacity: 0.04;
+    color: var(--white);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .god-attr {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .god-card.iseo .god-attr { color: var(--iseo); }
+  .god-card.noya .god-attr { color: var(--noya); }
+  .god-card.hangyeol .god-attr { color: var(--hangyeol); }
+  .god-card.jinhyeok .god-attr { color: var(--jinhyeok); }
+  .god-card.seorak .god-attr { color: var(--seorak); }
+
+  .god-hanja {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 36px;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .god-card.iseo .god-hanja { color: var(--iseo); }
+  .god-card.noya .god-hanja { color: var(--noya); }
+  .god-card.hangyeol .god-hanja { color: var(--hangyeol); }
+  .god-card.jinhyeok .god-hanja { color: var(--jinhyeok); }
+  .god-card.seorak .god-hanja { color: var(--seorak); }
+
+  .god-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .god-alias {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--pale);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .god-keyword {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .god-card.iseo .god-keyword { color: var(--iseo); }
+  .god-card.noya .god-keyword { color: var(--noya); }
+  .god-card.hangyeol .god-keyword { color: var(--hangyeol); }
+  .god-card.jinhyeok .god-keyword { color: var(--jinhyeok); }
+  .god-card.seorak .god-keyword { color: var(--seorak); }
+
+  .god-desc {
+    font-size: 12px;
+    color: var(--pale);
+    line-height: 1.85;
+  }
+
+  .god-cover {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--pale);
+    opacity: 0.6;
+  }
+
+  /* ── DIVIDER ── */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--dim), transparent);
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── EXORCIST CARDS ── */
+  .exorcist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--dim);
+    border: 1px solid var(--dim);
+    margin-bottom: 0;
+  }
+
+  .exorcist-card {
+    padding: 32px 24px;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .exorcist-card:hover { background: var(--wall); transform: translateY(-2px); }
+
+  .exorcist-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--exorcist);
+    opacity: 0.4;
+  }
+
+  .exorcist-card.leader::before { opacity: 1; background: var(--seorak); }
+
+  .ex-blood {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--exorcist);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+    opacity: 0.7;
+  }
+
+  .exorcist-card.leader .ex-blood { color: var(--seorak); opacity: 1; }
+
+  .ex-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .ex-info {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--pale);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .ex-role {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--exorcist);
+    margin-bottom: 10px;
+    display: block;
+    font-family: 'Noto Serif KR', serif;
+  }
+
+  .exorcist-card.leader .ex-role { color: var(--seorak); }
+
+  .ex-desc {
+    font-size: 12px;
+    color: var(--pale);
+    line-height: 1.85;
+  }
+
+  .ex-connection {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--dim);
+    font-size: 11px;
+    color: var(--pale);
+    line-height: 1.7;
+    font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+  }
+
+  /* ── LAWS ── */
+  .laws-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--dim);
+    border: 1px solid var(--dim);
+  }
+
+  .law-cell {
+    background: var(--deep);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .law-cell:hover { background: var(--wall); }
+
+  .law-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--pale);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .law-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .law-desc {
+    font-size: 13px;
+    color: var(--pale);
+    line-height: 1.95;
+  }
+
+  .law-desc strong { color: var(--bone); font-weight: 400; }
+
+  /* ── TIMELINE ── */
+  .timeline-wrap {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--dim), var(--dim), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 20px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -44px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--dim);
+    background: var(--void);
+  }
+
+  .timeline-item.active::before {
+    background: var(--bone);
+    border-color: var(--bone);
+    box-shadow: 0 0 8px rgba(200,192,176,0.4);
+  }
+
+  .timeline-era {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--pale);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .timeline-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--pale);
+    line-height: 1.95;
+    max-width: 680px;
+  }
+
+  .timeline-desc strong { color: var(--bone); font-weight: 400; }
+
+  /* ── COVENANT ── */
+  .covenant-block {
+    background: var(--deep);
+    border: 1px solid var(--dim);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .covenant-block::after {
+    content: '結界協約';
+    position: absolute;
+    right: -20px; bottom: -30px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 100px;
+    font-weight: 900;
+    color: rgba(200,192,176,0.025);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .covenant-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .covenant-title::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: var(--dim);
+  }
+
+  .covenant-article {
+    padding: 20px 24px;
+    border-left: 2px solid var(--dim);
+    margin-bottom: 16px;
+    transition: border-color 0.3s;
+  }
+
+  .covenant-article:hover { border-color: var(--bone); }
+
+  .article-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--pale);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .article-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    color: var(--bone);
+    line-height: 1.8;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    position: relative;
+    z-index: 2;
+    padding: 120px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .closing-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, #12101a 0%, transparent 70%);
+  }
+
+  .closing-hanja {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 900;
+    color: var(--white);
+    display: block;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.1em;
+  }
+
+  .closing-hanja .c1 { color: var(--iseo); }
+  .closing-hanja .c2 { color: var(--noya); }
+  .closing-hanja .c3 { color: var(--hangyeol); }
+  .closing-hanja .c4 { color: var(--jinhyeok); }
+  .closing-hanja .c5 { color: var(--seorak); }
+
+  .closing-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    color: var(--pale);
+    line-height: 2.2;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 5색 컬러바 */
+  .color-bar {
+    display: flex;
+    max-width: 400px;
+    margin: 0 auto;
+    height: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .color-bar span {
+    flex: 1;
+    display: block;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 40px 60px;
+    border-top: 1px solid var(--dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-left {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pale);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-right {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--pale);
+    text-align: right;
+    line-height: 1.9;
+    opacity: 0.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .gods-grid { grid-template-columns: repeat(3, 1fr); }
+    .exorcist-grid { grid-template-columns: repeat(2, 1fr); }
+    .layers-wrap { grid-template-columns: 1fr; }
+    .laws-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 60px 24px; }
+    .gods-grid { grid-template-columns: 1fr 1fr; }
+    .exorcist-grid { grid-template-columns: 1fr; }
+    .closing { padding: 80px 24px; }
+    .footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="entry-veil"></div>
+<canvas id="particle-canvas"></canvas>
+
+<!-- ── OPENING ── -->
+<section class="opening">
+  <div class="opening-bg"></div>
+
+  <!-- 오각형 별자리 -->
+  <div class="pentagon-bg">
+    <svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" style="opacity:0.12;">
+      <!-- 오각형 꼭짓점: 상단부터 시계방향 -->
+      <!-- 이서(폭풍), 노야(역병), 진혁(전쟁), 서락(붕괴), 한결(가뭄) -->
+      <polygon points="300,60 527,218 440,480 160,480 73,218"
+        fill="none" stroke="rgba(200,192,176,0.4)" stroke-width="0.8"/>
+      <!-- 내부 별 연결선 -->
+      <line x1="300" y1="60" x2="440" y2="480" stroke="rgba(139,168,136,0.3)" stroke-width="0.6"/>
+      <line x1="300" y1="60" x2="160" y2="480" stroke="rgba(139,168,136,0.3)" stroke-width="0.6"/>
+      <line x1="527" y1="218" x2="160" y2="480" stroke="rgba(139,111,168,0.3)" stroke-width="0.6"/>
+      <line x1="527" y1="218" x2="73" y2="218" stroke="rgba(196,163,90,0.3)" stroke-width="0.6"/>
+      <line x1="440" y1="480" x2="73" y2="218" stroke="rgba(196,74,42,0.3)" stroke-width="0.6"/>
+      <!-- 꼭짓점 점 -->
+      <circle cx="300" cy="60" r="3" fill="#8BA888"/>
+      <circle cx="527" cy="218" r="3" fill="#8B6FA8"/>
+      <circle cx="440" cy="480" r="3" fill="#C44A2A"/>
+      <circle cx="160" cy="480" r="3" fill="#8090A0"/>
+      <circle cx="73" cy="218" r="3" fill="#C4A35A"/>
+    </svg>
+  </div>
+
+  <div class="opening-content">
+    <div class="opening-eyebrow">Dark Fantasy · Seoul · 현대 도시 세계관</div>
+    <div class="opening-title">
+      <span class="char-1">災</span><span class="char-2">殃</span><span class="char-3">紀</span>
+    </div>
+    <div class="opening-sub">재앙기</div>
+    <div class="opening-desc">
+      "협약이 파기됐다. 재앙신들이 굶주리고 있다.<br>
+      그리고 그들은 — 지금 서울 한복판에 있다."
+    </div>
+    <div class="opening-scroll">
+      <span class="scroll-text">scroll</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 세 층위 ── -->
+<div class="section">
+  <div class="section-label" style="color:var(--pale);">World Structure · 세계의 구조</div>
+  <div class="layers-wrap">
+    <div class="layer-cell hwangya">
+      <span class="layer-num">LAYER 01</span>
+      <span class="layer-hanja">荒野</span>
+      <span class="layer-name">황야</span>
+      <div class="layer-desc">재앙신들이 거하는 공간. 현세와 물리적으로 겹쳐 있으나 인간 눈엔 보이지 않는다. 시간 감각이 다르다. 감정과 신력의 농도에 따라 밀도가 달라진다.</div>
+      <div class="layer-bg-char">荒</div>
+    </div>
+    <div class="layer-cell hyeonse">
+      <span class="layer-num">LAYER 02</span>
+      <span class="layer-hanja">現世</span>
+      <span class="layer-name">현세</span>
+      <div class="layer-desc">인간이 사는 세계. 물리 법칙이 지배한다. 재앙은 이상기후·전염병·사고로 해석된다. 현재 시점 — 서울. 균열지가 열일곱 곳.</div>
+      <div class="layer-bg-char">世</div>
+    </div>
+    <div class="layer-cell gyunyeol">
+      <span class="layer-num">LAYER 03</span>
+      <span class="layer-hanja">均裂地</span>
+      <span class="layer-name">균열지</span>
+      <div class="layer-desc">협약이 약해지면서 현세 곳곳에 생기는 틈. 황야와 현세가 교차하는 지점. 근처에선 이상기후·설명 불가 사고·동물 이상행동이 집중된다.</div>
+      <div class="layer-bg-char">裂</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 재앙신 ── -->
+<div class="section" style="padding-top:0;">
+  <div class="section-label" style="color:var(--pale);">Five Gods · 재앙신 오인</div>
+  <div class="gods-grid">
+
+    <div class="god-card iseo" data-hanja="暴">
+      <span class="god-attr">Storm · 폭풍</span>
+      <span class="god-hanja">李曙</span>
+      <span class="god-name">이서</span>
+      <span class="god-alias">본명 : 暴 · 반신(半神)</span>
+      <span class="god-keyword">의지(意志)</span>
+      <div class="god-desc">협약의 불균형에 분노한 반신. 균열지를 확장해 황야와 현세의 경계를 무너뜨리려 한다. 냉정한 거리감 — 밀어내면서 지킨다.</div>
+      <div class="god-cover">특수재해연구소 · 수석연구원</div>
+    </div>
+
+    <div class="god-card noya" data-hanja="疫">
+      <span class="god-attr">Plague · 역병</span>
+      <span class="god-hanja">盧夜</span>
+      <span class="god-name">노야</span>
+      <span class="god-alias">본명 : 疫 · 완전한 신</span>
+      <span class="god-keyword">유희(遊戲)</span>
+      <div class="god-desc">목적 없이 스스로 내려온 신. 소멸 직전 가장 빛나는 순간을 채집한다. 달콤하게 침투한다 — 어느새 옆에 있다.</div>
+      <div class="god-cover">희귀질환 연구소 · 수석연구원</div>
+    </div>
+
+    <div class="god-card hangyeol" data-hanja="旱">
+      <span class="god-attr">Drought · 가뭄</span>
+      <span class="god-hanja">旱結</span>
+      <span class="god-name">한결</span>
+      <span class="god-alias">본명 : 旱 · 신력 소진</span>
+      <span class="god-keyword">공허(空虛)</span>
+      <div class="god-desc">신력을 거의 소진한 채 흘러내려온 신. 목마른 것들에게 술을 판다. 말없이 잔을 채운다 — 처음으로 이유가 생겼다.</div>
+      <div class="god-cover">간판 없는 바(bar) · 운영</div>
+    </div>
+
+    <div class="god-card jinhyeok" data-hanja="戰">
+      <span class="god-attr">War · 전쟁</span>
+      <span class="god-hanja">陣赫</span>
+      <span class="god-name">진혁</span>
+      <span class="god-alias">본명 : 戰 · 완전한 신</span>
+      <span class="god-keyword">광기(狂氣)</span>
+      <div class="god-desc">황야가 지루해 뛰어내린 신. 직접 싸우지 않는다 — 판을 설계한다. 처음으로 결과가 안 보이는 변수를 만났다.</div>
+      <div class="god-cover">민간군사기업 · 전술컨설턴트</div>
+    </div>
+
+    <div class="god-card seorak" data-hanja="壞">
+      <span class="god-attr">Collapse · 붕괴</span>
+      <span class="god-hanja">徐落</span>
+      <span class="god-name">서락</span>
+      <span class="god-alias">본명 : 壞 · 자기잠식 중</span>
+      <span class="god-keyword">자기혐오</span>
+      <div class="god-desc">실수로 내려온 신. 자신의 속성에 스스로 잠식되고 있다. 붕괴신이 제일 먼저 무너졌다 — 그래도 버티고 있다.</div>
+      <div class="god-cover">IT 보안기업 · 취약점 분석가</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- ── 제의사 ── -->
+<div class="section">
+  <div class="section-label" style="color:var(--pale);">Exorcists · 잔신추적단 七人</div>
+  <div class="exorcist-grid">
+
+    <div class="exorcist-card leader">
+      <span class="ex-blood">壞血 · 괴혈 · 단장</span>
+      <span class="ex-name">강이현</span>
+      <span class="ex-info">한국 · 26세 · 흑발+끝 화이트그레이</span>
+      <span class="ex-role">잔신추적단 단장</span>
+      <div class="ex-desc">버티는 자. 할머니가 마지막 구(軀)였다. 잔신을 공부하고, 혈통을 공부하고, 균열지를 공부했다. 누가 시킨 게 아니라 가장 많이 아는 사람이 됐기 때문에 단장이다.</div>
+      <div class="ex-connection">↔ 서락 : 숙명적 연결 — 언젠가 마주칠 것을 안다</div>
+    </div>
+
+    <div class="exorcist-card">
+      <span class="ex-blood">旱血 · 한혈 · 정보분석</span>
+      <span class="ex-name">레이한 (Ray)</span>
+      <span class="ex-info">파키스탄계 영국 · 24세 · 짙은 갈색 곱슬</span>
+      <span class="ex-role">정보 · 데이터 분석</span>
+      <div class="ex-desc">데이터만 믿는 자. 감정보다 숫자가 편하다. 한결의 바에 균열지 데이터가 밀집된 걸 파악했다 — 아직 가지 않았다.</div>
+      <div class="ex-connection">↔ 한결 : 혈통 연결 · 미접촉</div>
+    </div>
+
+    <div class="exorcist-card">
+      <span class="ex-blood">戰血 · 전혈 · 토벌팀장</span>
+      <span class="ex-name">카이토 (Kai)</span>
+      <span class="ex-info">일본계 한국 · 25세 · 밝은 적갈색</span>
+      <span class="ex-role">현장 토벌 팀장</span>
+      <div class="ex-desc">먼저 뛰는 자. 열여섯에 혼자 잔신에게 달려들었다. 나흘 입원하는 동안 잔신추적단을 찾아냈다. 진혁이 말(駒)로 계산 중 — 카이는 모른다.</div>
+      <div class="ex-connection">↔ 진혁 : 전혈 중 가장 순수한 전투 본능</div>
+    </div>
+
+    <div class="exorcist-card">
+      <span class="ex-blood">戰血 · 전혈 · 토벌</span>
+      <span class="ex-name">류진</span>
+      <span class="ex-info">한국 · 23세 · 새빨간 단발</span>
+      <span class="ex-role">현장 토벌 · 현장 정리</span>
+      <div class="ex-desc">말 없이 막는 자. 가족 셋이 잔신 피해를 입었다 — 전부 균열지 근처였다. 카이와 매일 싸우지만 현장에서는 제일 호흡이 맞는다.</div>
+      <div class="ex-connection">↔ 카이 : 최고의 파트너 / 최악의 룸메이트</div>
+    </div>
+
+    <div class="exorcist-card">
+      <span class="ex-blood">戰血 · 전혈 · 토벌</span>
+      <span class="ex-name">다비드 (David)</span>
+      <span class="ex-info">나이지리아 · 26세 · 흑발+끝 붉음</span>
+      <span class="ex-role">현장 토벌 · 팀 안정자</span>
+      <div class="ex-desc">지키는 이유 아는 자. 조용하지만 셋 중 가장 강하다. 싸울 때마다 짧게 기도한다. 카이·류진 싸움 중재 담당.</div>
+      <div class="ex-connection">↔ 전혈 팀 : 실질적 정서 기둥</div>
+    </div>
+
+    <div class="exorcist-card">
+      <span class="ex-blood">疫血 · 역혈 · 외부협력 (혈통 자각 없음)</span>
+      <span class="ex-name">이마이 하루 (Haru)</span>
+      <span class="ex-info">일본 · 22세 · 보라 웨이브</span>
+      <span class="ex-role">외부 협력자 · 교환학생</span>
+      <div class="ex-desc">꿈꾸는 자. 항상 미열이 있다. 병원엔 이상이 없다. 꿈에서 달콤한 냄새와 지는 꽃을 반복해서 본다 — 노야가 찾아갈 타이밍을 재고 있다.</div>
+      <div class="ex-connection">↔ 노야 : 역혈 중 신력 농도 높은 쪽 · 노야가 알고 있음</div>
+    </div>
+
+    <div class="exorcist-card">
+      <span class="ex-blood">疫血 · 역혈 · 외부협력 (부분 자각)</span>
+      <span class="ex-name">세바스티안 (Sebastian)</span>
+      <span class="ex-info">멕시코 · 25세 · 보라빛 흑발</span>
+      <span class="ex-role">외부 협력자 · 직접 찾아옴</span>
+      <div class="ex-desc">느끼는 자. 경계가 강하고 직관이 틀린 적 없다. 이현을 직접 찾아왔다. 노야가 두 역혈 중 더 위험하다고 판단 — 눈치챌 가능성이 있어서.</div>
+      <div class="ex-connection">↔ 하루 : 처음엔 경계 → 지금은 제일 편한 상대</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- ── 결계협약 ── -->
+<div class="section">
+  <div class="section-label" style="color:var(--pale);">The Covenant · 결계협약</div>
+  <div class="covenant-block">
+    <div class="covenant-title">結界協約 — 체결 및 파기 경위</div>
+    <div class="covenant-article">
+      <span class="article-num">ARTICLE 01</span>
+      <div class="article-text">재앙신은 현세에 직접 형태를 드러내지 않는다.</div>
+    </div>
+    <div class="covenant-article">
+      <span class="article-num">ARTICLE 02</span>
+      <div class="article-text">재앙신은 대규모 재앙을 의도적으로 발생시키지 않는다.</div>
+    </div>
+    <div class="covenant-article">
+      <span class="article-num">ARTICLE 03</span>
+      <div class="article-text">인간은 매 100년마다 다섯 재앙신 각각에게 구(軀)를 공양한다. 구는 살아있는 제의사의 자발적 헌신으로만 성립한다.</div>
+    </div>
+    <div class="covenant-article">
+      <span class="article-num">ARTICLE 04</span>
+      <div class="article-text">협약을 어기는 쪽은 상대 측에 의해 제재받는다.</div>
+    </div>
+    <div style="margin-top:32px; padding:20px 24px; background:rgba(200,192,176,0.03); border:1px solid var(--dim);">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.4em;color:var(--pale);margin-bottom:10px;">STATUS · 현재 상태</div>
+      <div style="font-family:'Noto Serif KR',serif;font-size:13px;color:var(--pale);line-height:1.9;">1945년 마지막 대제의사 사망으로 협약 자동 소멸. 결계 붕괴 진행 중. 현재 서울 내 균열지 <strong style="color:var(--bone);">17개소</strong> 확인. 실제 수는 더 많을 것으로 추정.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 타임라인 ── -->
+<div class="section" style="padding-top:0;">
+  <div class="section-label" style="color:var(--pale);">Timeline · 역사 연표</div>
+  <div class="timeline-wrap">
+    <div class="timeline-item">
+      <span class="timeline-era">ERA 00 · 태초</span>
+      <div class="timeline-title">분리의 시대 — 다섯이 하나에서 나왔다</div>
+      <div class="timeline-desc">하나의 거대한 자연 의지가 스스로를 다섯으로 나눴다. 이유는 기록되지 않았다. 재앙신들 자신도 모른다. 황야와 현세가 분리되고, 인간이 등장했다.</div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-era">ERA 01 · 고대</span>
+      <div class="timeline-title">공존의 시대 — 인간의 재앙이 신의 양식이었다</div>
+      <div class="timeline-desc">인간이 재앙을 경험하고 반응할수록 재앙신의 신력이 강해졌다. 그러나 무분별한 개입으로 대규모 문명 붕괴가 발생했고 — 인간이 먼저 협상을 요청했다.</div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-era">ERA 02 · 고대 중기</span>
+      <div class="timeline-title">협약의 시대 — 결계협약 체결</div>
+      <div class="timeline-desc">다섯 재앙신과 다섯 혈통의 대제의사가 결계협약을 체결했다. 수백 년간 균형이 유지됐다. 그러나 협약은 태생적으로 불균형했다 — <strong>신은 공양받고, 인간은 바쳐졌다.</strong></div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-era">ERA 03 · 근세</span>
+      <div class="timeline-title">균열의 시대 — 진혁이 처음으로 협약을 우회했다</div>
+      <div class="timeline-desc">임진왜란. 진혁이 직접 개입하지 않고 인간들 사이의 긴장을 건드려 전쟁을 설계했다. 재앙신들 사이 첫 번째 균열. 19세기 산업혁명과 함께 제의사 혈통이 급격히 약화됐다.</div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-era">ERA 04 · 근대</span>
+      <div class="timeline-title">파기의 시대 — 1945년, 협약 자동 소멸</div>
+      <div class="timeline-desc">2차 세계대전 종전 후 마지막 대제의사 사망. 후계자 없음. 협약 자동 소멸. 결계가 흐릿해지기 시작했다. 균열지가 생겨났다.</div>
+    </div>
+    <div class="timeline-item active">
+      <span class="timeline-era">ERA 05 · 현재 · 서울</span>
+      <div class="timeline-title">재앙기(災殃紀) — 다섯이 전부 현세에 있다</div>
+      <div class="timeline-desc">전례 없는 상황. 다섯 재앙신이 모두 서울 한 도시 안에 존재한다. 잔신추적단이 균열지를 막고 있으나 한계다. <strong>그리고 균열지는 오늘도 하나씩 늘고 있다.</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- ── 세계관 법칙 ── -->
+<div class="section">
+  <div class="section-label" style="color:var(--pale);">World Rules · 핵심 법칙</div>
+  <div class="laws-grid">
+    <div class="law-cell">
+      <span class="law-num">RULE 01</span>
+      <div class="law-title">신력은 인간의 반응에서 온다</div>
+      <div class="law-desc">인간이 재앙을 경험하고 반응할수록 재앙신의 신력이 강해진다. <strong>두려움, 절규, 체념 — 감정의 종류는 상관없다. 강도가 중요하다.</strong> 그래서 재앙신들은 인간을 완전히 멸종시키지 않는다.</div>
+    </div>
+    <div class="law-cell">
+      <span class="law-num">RULE 02</span>
+      <div class="law-title">균열지는 자연 발생한다</div>
+      <div class="law-desc">균열지는 재앙신이 만드는 게 아니다. 결계가 약해지면서 생긴다. 그러나 <strong>재앙신이 근처에 오래 있으면 확장된다.</strong> 서락이 특히 위험한 이유 — 붕괴신이 옆에 있으면 균열이 빠르게 번진다.</div>
+    </div>
+    <div class="law-cell">
+      <span class="law-num">RULE 03</span>
+      <div class="law-title">잔신은 신력의 부산물이다</div>
+      <div class="law-desc">재앙신의 신력이 균열지를 통해 현세에 흘러넘치면 잔신이 생긴다. <strong>재앙신의 의지 없이 자연 발생.</strong> 기(氣) · 영(影) · 형(形) · 신수(神獸) 4등급으로 분류된다.</div>
+    </div>
+    <div class="law-cell">
+      <span class="law-num">RULE 04</span>
+      <div class="law-title">현신에는 대가가 따른다</div>
+      <div class="law-desc">완전한 신이 인간 형태를 유지하는 데 신력이 소모된다. 오래 머물수록 주변에 각자의 역기·건기·전기·괴기가 쌓인다. <strong>서락 주변 전자기기가 오작동하는 이유. 한결의 바에서 아무리 마셔도 부족한 느낌이 드는 이유.</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CLOSING ── -->
+<section class="closing">
+  <div class="closing-bg"></div>
+  <span class="closing-hanja">
+    <span class="c1">暴</span> <span class="c2">疫</span> <span class="c3">旱</span> <span class="c4">戰</span> <span class="c5">壞</span>
+  </span>
+  <div class="closing-text">
+    "다섯 재앙신이 현세에 내려왔다.<br>
+    일곱 제의사가 버티고 있다.<br>
+    그리고 균열지는 오늘도 하나씩 늘고 있다."
+  </div>
+  <div class="color-bar">
+    <span style="background:var(--iseo);"></span>
+    <span style="background:var(--noya);"></span>
+    <span style="background:var(--hangyeol);"></span>
+    <span style="background:var(--jinhyeok);"></span>
+    <span style="background:var(--seorak);"></span>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-left">災殃紀 · 재앙기</div>
+  <div class="footer-right">
+    DARK FANTASY · SEOUL<br>
+    WORLD LORE PAGE · 세계관 소개
+  </div>
+</footer>
+
+<script>
+// ── ENTRY VEIL ──
+setTimeout(() => {
+  document.querySelector('.entry-veil').style.display = 'none';
+}, 2200);
+
+// ── PARTICLE SYSTEM ──
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const COLORS = ['#8BA888','#8B6FA8','#C4A35A','#C44A2A','#8090A0'];
+
+const particles = [];
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: 0.5 + Math.random() * 1.5,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: -0.1 - Math.random() * 0.2,
+    alpha: 0.1 + Math.random() * 0.4,
+    life: Math.random()
+  });
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life += 0.003;
+    if (p.life > 1) {
+      p.life = 0;
+      p.x = Math.random() * canvas.width;
+      p.y = canvas.height + 10;
+    }
+    const a = p.alpha * Math.sin(p.life * Math.PI);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = a;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.god-card, .exorcist-card, .law-cell, .timeline-item, .layer-cell');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+revealEls.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  revealObs.observe(el);
+});
+</script>
+</body>
+</html>
